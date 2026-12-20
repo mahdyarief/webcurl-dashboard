@@ -1,0 +1,8 @@
+node_modules/
+dist/
+
+.env*
+*.sqlite*
+shares/
+__pycache__/
+*.pem

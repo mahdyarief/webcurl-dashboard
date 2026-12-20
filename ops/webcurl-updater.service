@@ -1,0 +1,12 @@
+[Unit]
+Description=Web-Curl release checker and manual updater
+After=docker.service network-online.target
+[Service]
+User=webcurl
+EnvironmentFile=/etc/webcurl/updater.env
+WorkingDirectory=/opt/webcurl-dashboard
+ExecStart=/usr/bin/python3 -B ops/updater.py
+Restart=on-failure
+UMask=0077
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id" class="dark scroll-pt-32 sm:scroll-pt-24">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/logo.svg">
+  <title>Web-Curl · Studio</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body class="mx-auto flex min-h-dvh max-w-7xl flex-col px-5 sm:px-10">
+  <header class="sticky top-0 z-50 bg-background flex flex-wrap items-center gap-1 sm:gap-3 border-b py-5">
+    <div class="mr-auto flex items-center gap-2 text-base sm:text-xl font-semibold tracking-tight">
+      <img src="/logo.svg" alt="R" width="36" height="36">Web-Curl
+    </div>
+    <span class="badge" data-variant="secondary" id="health">Memeriksa…</span>
+    <button class="btn" data-variant="ghost" data-size="sm" id="logout" hidden>Keluar</button>
+  </header>
+  <main class="flex flex-1 flex-col justify-center py-10">
+    <section id="gate" class="grid items-center gap-9 md:grid-cols-[1.4fr_1fr] lg:gap-20">
+      <div class="flex flex-col gap-5">
+        <p class="font-mono text-xs tracking-widest text-primary">MCP / WEB-CURL STUDIO</p>
+        <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">Jelajahi web<br><span class="text-primary">dari satu tempat.</span></h1>
+        <p class="max-w-md leading-relaxed text-muted-foreground">Ambil screenshot, cari sumber dengan Exa, atau baca isi halaman tanpa membuka banyak tab.</p>
+      </div>
+      <form id="login" class="card">
+        <header><h2>Masuk ke studio</h2></header>
+        <div class="field-group flex flex-col gap-5 px-5 sm:px-6">
+          <div class="field">
+            <label class="label" for="token">Token MCP</label>
+            <input class="input" id="token" type="password" placeholder="Masukkan token" required autocomplete="off" aria-describedby="hint">
+            <p id="hint" class="text-sm text-muted-foreground">Token disimpan di browser ini sampai Anda keluar. Gunakan perangkat pribadi.</p>
+          </div>
+          <button class="btn">Masuk →</button>
+        </div>
+      </form>
+    </section>
+    <section id="studio" hidden class="mb-auto flex min-w-0 flex-col gap-6">
+      <div class="grid items-start gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
+        <nav id="menu" aria-label="Alat" class="hidden flex-col gap-1 border-r pr-5 lg:flex"></nav>
+        <div class="flex min-w-0 flex-col gap-5">
+          <select id="picker" aria-label="Pilih alat" class="select w-full lg:hidden"></select>
+          <div>
+            <p id="sectionName" class="mb-2 font-mono text-xs uppercase tracking-widest text-primary"></p>
+            <h1 id="title" class="text-3xl font-semibold tracking-tight"></h1>
+            <p id="intro" class="mt-2 text-sm text-muted-foreground"></p>
+          </div>
+          <form id="task" class="card" autocomplete="off">
+            <div class="flex flex-col gap-5 px-5 sm:px-6">
+              <div id="fields" class="grid gap-5 sm:grid-cols-2"></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 border-t pt-5">
+                <button id="reset" type="button" class="btn" data-variant="ghost">Atur ulang</button>
+                <button id="run" class="btn px-6"></button>
+              </div>
+            </div>
+          </form>
+          <div id="feedback"></div>
+          <section id="gallery" hidden class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></section>
+      <article class="card" id="preview" hidden>
+        <div class="flex flex-col gap-3 px-5 sm:px-6">
+          <div class="flex flex-wrap gap-2">
+            <a class="btn" id="save">Unduh</a>
+            <button class="btn" data-variant="outline" id="share">Bagikan publik · 24 jam</button>
+            <button id="erase" class="btn ml-auto text-destructive" data-variant="outline">Hapus</button>
+          </div>
+          <p class="text-sm text-muted-foreground">Tersimpan di Galeri. Tautan publik berlaku 24 jam dan diganti setiap kali dibagikan ulang.</p>
+          <input class="input" aria-label="Tautan publik" readonly hidden id="link">
+          <img class="mx-auto max-h-[65vh] rounded-lg object-contain" alt="Pratinjau screenshot" id="image">
+        </div>
+      </article>
+      <section id="results" class="grid min-w-0 gap-4 wrap-anywhere"></section>
+        </div>
+      </div>
+    </section>
+    <div class="mt-4 text-sm text-primary empty:hidden" role="status" id="notice"></div>
+  </main>
+  <footer class="flex flex-wrap justify-between gap-3 border-t py-5 text-xs text-muted-foreground">
+    <span id="checked"></span>
+    <a class="hover:underline" href="https://github.com/rayss868/MCP-Web-Curl" target="_blank" rel="noopener noreferrer">Core repo · rayss868/MCP-Web-Curl ↗</a>
+    <a class="hover:underline" href="/health">Status JSON ↗</a>
+  </footer>
+</body>
+</html>
